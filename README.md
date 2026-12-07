@@ -54,3 +54,10 @@ A single word longer than `width` is not broken unless you pass
 `breakLongWords: true`. This is deliberate, and it means `wrap` can return lines
 longer than `width`. If you need a guaranteed maximum line length, enable
 `breakLongWords` and accept that long tokens will be split.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
